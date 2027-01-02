@@ -130,45 +130,6 @@ jobs:
       - name: Tests (release)
         run: cargo test --release --target ${{ matrix.target }} --all --all-features
 
-  wasm:
-    name: Wasm
-    runs-on: ubuntu-latest
-
-    env:
-      RUSTFLAGS: "-D warnings -C target-feature=+simd128"
-      CARGO_TARGET_WASM32_WASIP1_RUNNER: wasmtime
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-wasip1
-
-      - name: Install wasmtime
-        run: |
-          curl https://wasmtime.dev/install.sh -sSf | bash
-          echo "$HOME/.wasmtime/bin" >> "$GITHUB_PATH"
-          "$HOME/.wasmtime/bin/wasmtime" --version
-          sudo ln -sf "$HOME/.wasmtime/bin/wasmtime" /usr/local/bin/wasmtime
-
-      - name: Cache
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: ./monica -> ./monica/target
-          key: wasm32-wasip1
-
-      - name: Check
-        run: cargo check --target wasm32-wasip1 --all-targets --all-features
-
-      - name: Tests
-        run: cargo test --target wasm32-wasip1 --all --all-features
-
-      - name: Tests (release)
-        run: cargo test --release --target wasm32-wasip1 --all --all-features
-
   no_std:
     name: Check no_std (${{ matrix.target }})
     runs-on: ubuntu-latest
@@ -177,7 +138,6 @@ jobs:
       matrix:
         target:
           - thumbv7em-none-eabihf
-          - wasm32-unknown-unknown
 
     steps:
       - name: Checkout

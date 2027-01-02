@@ -4,6 +4,9 @@
 pub mod nano;
 pub use katar::SimdContext;
 
+#[cfg(test)]
+mod tests;
+
 pub(crate) mod dependencies {
     use katar::prelude::*;
     use paste::paste;

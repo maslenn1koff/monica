@@ -195,4 +195,4 @@ jobs:
           key: no-std-${{ matrix.target }}
 
       - name: Build
-        run: cargo build --release --target ${{ matrix.target }} --lib --all-features
+        run: cargo build --release --target ${{ matrix.target }} --lib --no-default-features

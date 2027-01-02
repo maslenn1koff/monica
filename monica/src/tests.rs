@@ -6,13 +6,14 @@ use std::vec::Vec;
 use crate::SimdContext;
 
 fn contexts() -> Vec<(&'static str, SimdContext)> {
-    let mut v = std::vec![
+    let v = std::vec![
         ("fallback", SimdContext::with_fallback()),
         ("auto", SimdContext::new())
     ];
 
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    {
+    let v = {
+        let mut v = v;
         if let Some(c) = SimdContext::with_sse2() {
             v.push(("sse2", c));
         }
@@ -26,7 +27,8 @@ fn contexts() -> Vec<(&'static str, SimdContext)> {
         if let Some(c) = SimdContext::with_avx512() {
             v.push(("avx512", c));
         }
-    }
+        v
+    };
 
     v
 }
